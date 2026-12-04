@@ -10,8 +10,8 @@ This is a portable snapshot of my setup. Credentials, conversations, memory stor
 
 | Path | Contents |
 | --- | --- |
-| [`skills/`](skills/) | 42 top-level skills, including their scripts, references, and assets |
-| [`pi/settings.json`](pi/settings.json) | Package list, model preferences, thinking levels, terminal settings, and skill exclusions |
+| [`skills/`](skills/) | 20 top-level skills, including their scripts, references, and assets |
+| [`pi/settings.json`](pi/settings.json) | Package list, model preferences, thinking levels, and terminal settings |
 | [`pi/extensions/`](pi/extensions/) | RTK command integration and T3 companions for questions, goals, and subagents |
 | [`pi/models.example.json`](pi/models.example.json) | Custom provider definitions and model overrides with credential references |
 | [`pi/mcp.example.json`](pi/mcp.example.json) | TinyFish, Discord, Cloudflare, and Telegram MCP configuration templates |
@@ -19,7 +19,7 @@ This is a portable snapshot of my setup. Credentials, conversations, memory stor
 | [`docs/versions.json`](docs/versions.json) | Observed Pi and package versions when this snapshot was created |
 | [`docs/skill-sources.json`](docs/skill-sources.json) | Original local source of each skill |
 
-The skills cover debugging, codebase exploration, reviews, PR workflows, interface design, performance, releases, Discord, and Remotion video work. The Remotion router also carries nested reference skills.
+The skills cover debugging, reviews, PR workflows, interface design, web performance, releases, Discord, and upstream fork triage.
 
 ## Set it up
 
@@ -29,7 +29,7 @@ My default model uses a local Magpie gateway at `127.0.0.1:3425`. That gateway a
 
 ## Keep it current
 
-Edit the repository copies when changing this stack, then copy the affected files into the corresponding user directories. Skill directories are stored as real files here, including skills that were symlinked on the source machine. Setup installs them into `~/.agents/skills/` so Pi's existing exclusions continue to apply.
+Edit the repository copies when changing this stack, then copy the affected files into the corresponding user directories. Skill directories are stored as real files here, including skills that were symlinked on the source machine. Setup installs them into `~/.agents/skills/`.
 
 The package declarations retain the original unpinned sources. `docs/versions.json` records the versions observed locally; it is an inventory, not a dependency lockfile.
 

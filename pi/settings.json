@@ -39,19 +39,5 @@
     "experiential-labs/deepseek-v4.1-flash-uncensored": "high",
     "experiential-labs/glm-5.3-flash-uncensored": "high"
   },
-  "showHardwareCursor": false,
-  "skills": [
-    "-~/.agents/skills/remotion-captions",
-    "-~/.agents/skills/remotion-create",
-    "-~/.agents/skills/remotion-docs",
-    "-~/.agents/skills/remotion-interactivity",
-    "-~/.agents/skills/remotion-maps",
-    "-~/.agents/skills/remotion-markup",
-    "-~/.agents/skills/remotion-multimedia",
-    "-~/.agents/skills/remotion-render",
-    "-~/.agents/skills/remotion-saas",
-    "-~/.agents/skills/remotion-studio",
-    "-~/.agents/skills/remotion-upgrade",
-    "-~/.agents/skills/use-tinyfish"
-  ]
+  "showHardwareCursor": false
 }
