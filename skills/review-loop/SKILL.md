@@ -77,39 +77,49 @@ Record `T<n>` in the ledger. The round-to-round diff is
 
 Use Hy4 Flash Free via OpenCode at high thinking unless the user names another
 model or effort. Run it even if you are Hy4 yourself; the reviewer starts with
-no history. In T3, call `orchestrator_capabilities` once to confirm it is
-available, then use `delegate_task` for every review and triage pass
-(`role: "review"`, `mode: "wait"`, `timeoutMs: 240000`) with:
+no history. In T3, call `orchestrator_capabilities` once to confirm
+availability, then use `delegate_task` for every review and triage pass
+(`role: "review"`, `mode: "wait"`, `timeoutMs: 240000`) with the first
+available route in this order:
 
-```
-target: { providerInstanceId: "opencode",
-          model: "opencode/hy4-flash-free",
-          options: { variant: "high" } }
-```
+1. **Hy4 Flash Free (OpenCode, high):**
+   ```
+   target: { providerInstanceId: "opencode",
+             model: "opencode/hy4-flash-free",
+             options: { variant: "high" } }
+   ```
+2. **Hy4 Flash Free (Magpie / WorkBuddy AI, high):**
+   ```
+   target: { providerInstanceId: "codex",
+             model: "workbuddy-ai/hy4flash-free",
+             options: { reasoningEffort: "high" } }
+   ```
+3. **DeepSeek V4.1 Flash non-SG (Magpie / WorkBuddy AI, max):**
+   ```
+   target: { providerInstanceId: "codex",
+             model: "workbuddy-ai/deepseek-v4.1-flash",
+             options: { reasoningEffort: "max" } }
+   ```
+4. **DeepSeek V4.1 Flash SG (Magpie / WorkBuddy AI, max):**
+   ```
+   target: { providerInstanceId: "codex",
+             model: "workbuddy-ai/deepseek-v4.1-flash-sg",
+             options: { reasoningEffort: "max" } }
+   ```
 
-If OpenCode is missing or the model is not listed, use the Pi route for Hy4
-Flash Free at high thinking instead:
+For the Magpie / WorkBuddy AI routes (2–4), if `codex` is unavailable and `pi`
+is enabled with Magpie models, use `providerInstanceId: "pi"`, prefix `model`
+with `magpie/`, and pass `options: { thinking: "high" }` (route 2) or
+`{ thinking: "max" }` (routes 3–4).
 
-```
-target: { providerInstanceId: "pi",
-          model: "magpie/workbuddy-ai/hy4flash-free",
-          options: { thinking: "high" } }
-```
-
-Either route counts as Hy4 Flash Free. Keep the same route for the whole loop
-unless the quota fallback below applies.
-
-If the active route fails with a free-tier quota or rate-limit error ("Free
-usage limit reached", HTTP 429, or quota exhaustion), fall back automatically
-instead of skipping the review:
-
-1. Switch to the other Hy4 Flash Free route (`pi` if `opencode` hit quota, or
-   vice versa).
-2. If both Hy4 Flash Free routes hit quota or are unavailable, pick the
-   strongest available review/reasoning model from `orchestrator_capabilities`
-   (preferring a different provider/model than your own when available),
-   record the fallback and reason in the ledger and final report, and keep it
-   for the rest of the loop.
+Keep the active route for the whole loop unless it fails with a free-tier
+quota or rate-limit error ("Free usage limit reached", HTTP 429, or quota
+exhaustion). On unavailability or quota/rate-limit failure, advance to the next
+route in the list above instead of skipping the review. If all four routes are
+unavailable or hit quota, pick the strongest available review/reasoning model
+from `orchestrator_capabilities` (preferring a different provider/model than
+your own when available). Record any fallback and reason in the ledger and
+final report, and keep the new route for the rest of the loop.
 
 Each pass blocks up to 4 minutes (under the 300s HTTP fetch limit). If
 `waitTimedOut: true` is returned, follow up with `t3_thread_wait`
