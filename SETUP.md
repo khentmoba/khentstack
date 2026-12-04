@@ -42,7 +42,7 @@ cp pi/settings.json ~/.pi/agent/settings.json
 
 All skills go into the shared Agent Skills directory, which Pi discovers automatically. The original setup used both shared and Pi-specific skill directories; the provenance file records that layout. If the destination already has the same skills under `~/.pi/agent/skills/`, reconcile those copies to avoid duplicate discovery.
 
-`pi/settings.json` retains exclusions for the standalone Remotion skills and `use-tinyfish`; the Remotion router's bundled references remain available. It also keeps the RPIV question package installed with its extensions disabled, because the local T3 question extension owns `ask_user_question`.
+`pi/settings.json` keeps the RPIV question package installed with its extensions disabled, because the local T3 question extension owns `ask_user_question`.
 
 ## 4. Configure providers and MCP
 
@@ -76,7 +76,7 @@ pi mcp list
 
 `pi list` should show the five packages in `pi/settings.json`. `pi mcp list` should connect every server you enabled; it may open or require a separate sign-in flow. These commands operate on the destination machine and require its network and credentials.
 
-Try a named skill with `/skill:how` in standalone Pi. T3 clients may not forward slash commands; ask for a skill by name there. The question companion works in both Pi and T3. Goal tracking stores state in the current Pi session; subagent delegation requires T3's tools.
+Try a named skill with `/skill:retro` in standalone Pi. T3 clients may not forward slash commands; ask for a skill by name there. The question companion works in both Pi and T3. Goal tracking stores state in the current Pi session; subagent delegation requires T3's tools.
 
 Install RTK 0.23.0 or newer on `PATH` to enable `rtk.ts`; it disables itself when RTK is unavailable. The browser package requires its own browser setup. Impeccable's bundled shell/Windows launchers download a verified engine on first use; executable downloads are not stored here.
 
