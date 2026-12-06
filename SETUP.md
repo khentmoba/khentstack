@@ -78,7 +78,7 @@ pi mcp list
 
 Try a named skill with `/skill:retro` in standalone Pi. T3 clients may not forward slash commands; ask for a skill by name there. The question companion works in both Pi and T3. Goal tracking stores state in the current Pi session; subagent delegation requires T3's tools.
 
-Install RTK 0.23.0 or newer on `PATH` to enable `rtk.ts`; it disables itself when RTK is unavailable. The browser package requires its own browser setup. Impeccable's bundled shell/Windows launchers download a verified engine on first use; executable downloads are not stored here.
+Install RTK 0.23.0 or newer on `PATH` to enable `rtk.ts`; it disables itself when RTK is unavailable. The browser package requires its own browser setup.
 
 ## Snapshot limits
 

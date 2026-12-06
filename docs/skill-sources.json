@@ -1,13 +1,11 @@
 {
   "babysit-pr": "~/.pi/agent/skills/babysit-pr",
   "blast-radius": "~/.pi/agent/skills/blast-radius",
-  "diagnosing-bugs": "~/.pi/agent/skills/diagnosing-bugs",
   "discord-mcp": "~/.pi/agent/skills/discord-mcp",
   "discord-notify-and-release": "~/.pi/agent/skills/discord-notify-and-release",
   "file-pr": "~/.pi/agent/skills/file-pr",
   "full-send": "~/.pi/agent/skills/full-send",
   "full-stop": "~/.pi/agent/skills/full-stop",
-  "impeccable": "~/.pi/agent/skills/impeccable",
   "leaving-pr-comments": "~/.pi/agent/skills/leaving-pr-comments",
   "no-comments": "~/.pi/agent/skills/no-comments",
   "pr-template": "~/.pi/agent/skills/pr-template",
@@ -17,6 +15,5 @@
   "unslop": "~/.pi/agent/skills/unslop",
   "upstream-assess": "~/.config/opencode/skills/upstream-assess",
   "upstream-issues": "~/.config/opencode/skills/upstream-issues",
-  "web-perf": "~/.agents/skills/web-perf",
   "writing-for-agents": "~/.pi/agent/skills/writing-for-agents"
 }

@@ -10,7 +10,7 @@ This is a portable snapshot of my setup. Credentials, conversations, memory stor
 
 | Path | Contents |
 | --- | --- |
-| [`skills/`](skills/) | 20 top-level skills, including their scripts, references, and assets |
+| [`skills/`](skills/) | 17 top-level skills, including their scripts, references, and assets |
 | [`pi/settings.json`](pi/settings.json) | Package list, model preferences, thinking levels, and terminal settings |
 | [`pi/extensions/`](pi/extensions/) | RTK command integration and T3 companions for questions, goals, and subagents |
 | [`pi/models.example.json`](pi/models.example.json) | Custom provider definitions and model overrides with credential references |
@@ -19,7 +19,7 @@ This is a portable snapshot of my setup. Credentials, conversations, memory stor
 | [`docs/versions.json`](docs/versions.json) | Observed Pi and package versions when this snapshot was created |
 | [`docs/skill-sources.json`](docs/skill-sources.json) | Original local source of each skill |
 
-The skills cover debugging, reviews, PR workflows, interface design, web performance, releases, Discord, and upstream fork triage.
+The skills cover reviews, PR workflows, releases, Discord, and upstream fork triage.
 
 ## Set it up
 
@@ -33,7 +33,7 @@ Edit the repository copies when changing this stack, then copy the affected file
 
 The package declarations retain the original unpinned sources. `docs/versions.json` records the versions observed locally; it is an inventory, not a dependency lockfile.
 
-Downloaded Impeccable executables are omitted; its bundled launchers fetch the matching engine when needed. Discord and Telegram MCP server implementations are also separate installations.
+Discord and Telegram MCP server implementations are also separate installations.
 
 ## Attribution
 
