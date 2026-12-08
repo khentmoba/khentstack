@@ -6,11 +6,11 @@ description: Use when the user says "review loop".
 # review-loop
 
 This is a workflow for making your code changes more correct before (or
-sometimes after) filing a pull request. tl;dr - use Hy4 Flash Free via
-OpenCode at high thinking to review your code in a loop, with a triage pass
+sometimes after) filing a pull request. tl;dr - use Tinsel Alpha Free via
+OpenCode at max thinking to review your code in a loop, with a triage pass
 that marks findings you can ignore.
 
-Make the most minimal possible changes to appease the Hy4 Flash Free
+Make the most minimal possible changes to appease the Tinsel Alpha Free
 reviewers. Be careful of scope creep and don't be scared to push back.
 
 ## Loop
@@ -75,51 +75,25 @@ Record `T<n>` in the ledger. The round-to-round diff is
 
 ## 2. Start the reviewer
 
-Use Hy4 Flash Free via OpenCode at high thinking unless the user names another
-model or effort. Run it even if you are Hy4 yourself; the reviewer starts with
-no history. In T3, call `orchestrator_capabilities` once to confirm
+Use Tinsel Alpha Free via OpenCode at max thinking unless the user names another
+model or effort. Run it even if you are Tinsel Alpha Free yourself; the reviewer
+starts with no history. In T3, call `orchestrator_capabilities` once to confirm
 availability, then use `delegate_task` for every review and triage pass
-(`role: "review"`, `mode: "wait"`, `timeoutMs: 240000`) with the first
-available route in this order:
+(`role: "review"`, `mode: "wait"`, `timeoutMs: 240000`) with this target:
 
-1. **Hy4 Flash Free (OpenCode, high):**
-   ```
-   target: { providerInstanceId: "opencode",
-             model: "opencode/hy4-flash-free",
-             options: { variant: "high" } }
-   ```
-2. **Hy4 Flash Free (Magpie / WorkBuddy AI, high):**
-   ```
-   target: { providerInstanceId: "codex",
-             model: "workbuddy-ai/hy4flash-free",
-             options: { reasoningEffort: "high" } }
-   ```
-3. **DeepSeek V4.1 Flash non-SG (Magpie / WorkBuddy AI, max):**
-   ```
-   target: { providerInstanceId: "codex",
-             model: "workbuddy-ai/deepseek-v4.1-flash",
-             options: { reasoningEffort: "max" } }
-   ```
-4. **DeepSeek V4.1 Flash SG (Magpie / WorkBuddy AI, max):**
-   ```
-   target: { providerInstanceId: "codex",
-             model: "workbuddy-ai/deepseek-v4.1-flash-sg",
-             options: { reasoningEffort: "max" } }
-   ```
+```
+target: { providerInstanceId: "opencode",
+          model: "opencode/tinsel-alpha-free",
+          options: { variant: "max" } }
+```
 
-For the Magpie / WorkBuddy AI routes (2–4), if `codex` is unavailable and `pi`
-is enabled with Magpie models, use `providerInstanceId: "pi"`, prefix `model`
-with `magpie/`, and pass `options: { thinking: "high" }` (route 2) or
-`{ thinking: "max" }` (routes 3–4).
-
-Keep the active route for the whole loop unless it fails with a free-tier
+Keep the active target for the whole loop unless it fails with a free-tier
 quota or rate-limit error ("Free usage limit reached", HTTP 429, or quota
-exhaustion). On unavailability or quota/rate-limit failure, advance to the next
-route in the list above instead of skipping the review. If all four routes are
-unavailable or hit quota, pick the strongest available review/reasoning model
-from `orchestrator_capabilities` (preferring a different provider/model than
-your own when available). Record any fallback and reason in the ledger and
-final report, and keep the new route for the rest of the loop.
+exhaustion). On unavailability or quota/rate-limit failure, pick the strongest
+available review/reasoning model from `orchestrator_capabilities` (preferring a
+different provider/model than your own when available) instead of skipping the
+review. Record any fallback and reason in the ledger and final report, and
+keep the new target for the rest of the loop.
 
 Each pass blocks up to 4 minutes (under the 300s HTTP fetch limit). If
 `waitTimedOut: true` is returned, follow up with `t3_thread_wait`
@@ -134,7 +108,7 @@ target. Do not use `t3_thread_send`, `create_threads`, or
 `t3_thread_launch` for review.
 
 If T3 tools are not listed, try one direct capability call. Outside T3, use
-a native subagent set up for Hy4 Flash Free (or the strongest available
+a native subagent set up for Tinsel Alpha Free (or the strongest available
 fallback on quota/429), and keep its ID. If no route is available, report the
 blocker.
 
