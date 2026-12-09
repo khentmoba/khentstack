@@ -6,12 +6,14 @@ description: Use when the user says "review loop".
 # review-loop
 
 This is a workflow for making your code changes more correct before (or
-sometimes after) filing a pull request. tl;dr - use Tinsel Alpha Free via
-OpenCode at max thinking to review your code in a loop, with a triage pass
+sometimes after) filing a pull request. tl;dr - use Muse Ember 1.1
+(Meta Model API) via OpenCode at max thinking to review your code in a loop,
+with a triage pass
 that marks findings you can ignore.
 
-Make the most minimal possible changes to appease the Tinsel Alpha Free
-reviewers. Be careful of scope creep and don't be scared to push back.
+Make the most minimal possible changes to appease the Muse Ember 1.1
+(Meta Model API) reviewers. Be careful of scope creep and don't be scared
+to push back.
 
 ## Loop
 
@@ -75,15 +77,16 @@ Record `T<n>` in the ledger. The round-to-round diff is
 
 ## 2. Start the reviewer
 
-Use Tinsel Alpha Free via OpenCode at max thinking unless the user names another
-model or effort. Run it even if you are Tinsel Alpha Free yourself; the reviewer
-starts with no history. In T3, call `orchestrator_capabilities` once to confirm
-availability, then use `delegate_task` for every review and triage pass
-(`role: "review"`, `mode: "wait"`, `timeoutMs: 240000`) with this target:
+Use Muse Ember 1.1 (Meta Model API) via OpenCode at max thinking unless the
+user names another model or effort. Run it even if you are Ember 1.1 yourself;
+the reviewer starts with no history. In T3, call `orchestrator_capabilities`
+once to confirm availability, then use `delegate_task` for every review and
+triage pass (`role: "review"`, `mode: "wait"`, `timeoutMs: 240000`) with this
+target:
 
 ```
 target: { providerInstanceId: "opencode",
-          model: "opencode/tinsel-alpha-free",
+          model: "magpie/meta/muse-ember-1.1",
           options: { variant: "max" } }
 ```
 
@@ -108,7 +111,8 @@ target. Do not use `t3_thread_send`, `create_threads`, or
 `t3_thread_launch` for review.
 
 If T3 tools are not listed, try one direct capability call. Outside T3, use
-a native subagent set up for Tinsel Alpha Free (or the strongest available
+a native subagent set up for Muse Ember 1.1 (Meta Model API) (or the
+strongest available
 fallback on quota/429), and keep its ID. If no route is available, report the
 blocker.
 
